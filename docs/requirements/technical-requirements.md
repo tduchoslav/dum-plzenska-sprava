@@ -5,6 +5,8 @@
 - Aplikace bude napsaná v TypeScriptu.
 - Bude využívat serverovou i klientskou část.
 - Pro správu aplikace a závislostí bude používat pnpm.
+- Pro stylování rozhraní bude používat Tailwind CSS.
+- Projekt bude mít jednotná pravidla formátování a kontroly kódu. Navržené nástroje jsou Prettier a ESLint; jejich konfiguraci a pokyny pro psaní kódu je třeba doplnit při implementaci.
 
 ## Provoz a data
 
@@ -33,6 +35,8 @@
 - SMTP a odesílání e-mailů, například pozvánek a obnovy hesla, se zatím neřeší. Pro tyto funkce bude později potřeba vyřešit poskytovatele e-mailů.
 - Napojení na banku a zobrazení stavu bankovního účtu se zatím neřeší.
 
-## Hlavní stránka
+## Přihlašování
 
-Hlavní stránka načte a zobrazí název domu ze zvoleného zdroje dat. Výchozí název je „sprava bytoveho domu Plzenska 3229“ a v databázi je veřejně čitelný.
+Přihlašování používá Better Auth nad lokální PGlite nebo PostgreSQL na Supabase. Lokální mock automaticky nastaví testovací heslo, pokud účet zatím nemá heslo; existující heslo nepřepisuje. Pro Supabase se prvotní heslo administrátora nastavuje jednorázově mimo repozitář. Správa dalších uživatelů zatím není implementovaná.
+
+Přihlašování není dostupné na Vercelu s paměťovým mockem, protože ten nesdílí sessions mezi instancemi. Připojení přihlašování k Supabase je třeba ověřit na počítači s přístupem k databázi.

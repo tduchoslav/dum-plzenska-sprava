@@ -37,6 +37,11 @@ test("mock database applies migrations and persists changes across restarts", as
       await db.query("UPDATE public.building SET name = $1 WHERE id = 1", [
         "Změněný název",
       ]);
+      await db.query(
+        `UPDATE app_auth.account SET password = $1
+         WHERE "providerId" = 'credential' AND "accountId" = 'initial-admin'`,
+        ["existing-password-hash"],
+      );
     } finally {
       await db.close();
     }
@@ -45,6 +50,11 @@ test("mock database applies migrations and persists changes across restarts", as
     try {
       const saved = await db.query("SELECT name FROM public.building WHERE id = 1");
       assert.equal(saved.rows[0].name, "Změněný název");
+      const admin = await db.query(
+        `SELECT password FROM app_auth.account
+         WHERE "providerId" = 'credential' AND "accountId" = 'initial-admin'`,
+      );
+      assert.equal(admin.rows[0].password, "existing-password-hash");
     } finally {
       await db.close();
     }

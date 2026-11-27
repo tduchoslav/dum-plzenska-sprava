@@ -1,4 +1,6 @@
 import { PGlite } from "@electric-sql/pglite";
+import { hashPassword } from "better-auth/crypto";
+import { randomUUID } from "node:crypto";
 import { mkdir, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
@@ -55,6 +57,27 @@ export async function openMockDatabase(dataDir?: string): Promise<PGlite> {
             [filename],
           );
         });
+      }
+    }
+
+    const adminAccount = await db.query(
+      `SELECT 1 FROM app_auth.account
+       WHERE "providerId" = 'credential' AND "accountId" = 'initial-admin'`,
+    );
+    if (adminAccount.rows.length === 0) {
+      const passwordHash = await hashPassword("mock-heslo");
+      const created = await db.query(
+        `INSERT INTO app_auth.account
+           (id, "accountId", "providerId", "userId", password, "createdAt", "updatedAt")
+         SELECT $1, id, 'credential', id, $2, now(), now()
+         FROM app_auth."user"
+         WHERE id = 'initial-admin' AND username = 'tomas.duchoslav' AND role = 'admin'
+         ON CONFLICT ("providerId", "accountId") DO NOTHING
+         RETURNING id`,
+        [randomUUID(), passwordHash],
+      );
+      if (created.rows.length !== 1) {
+        throw new Error("Nepodařilo se vytvořit přihlášení mock administrátora.");
       }
     }
 
