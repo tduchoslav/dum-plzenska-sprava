@@ -23,4 +23,4 @@
 
 ## Hlavní stránka
 
-Hlavní stránka zobrazí text: „sprava bytoveho domu“.
+Hlavní stránka zobrazí text: „sprava bytoveho domu Plzenska 3229“.
