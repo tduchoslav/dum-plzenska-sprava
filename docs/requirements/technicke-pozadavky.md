@@ -1,0 +1,26 @@
+# Technické požadavky
+
+- Aplikace bude webová.
+- Poběží na Node.js a bude používat Next.js.
+- Aplikace bude napsaná v TypeScriptu.
+- Bude využívat serverovou i klientskou část.
+- Pro správu aplikace a závislostí bude používat pnpm.
+
+## Provoz a data
+
+- Aplikace má být dostupná na webu, pokud možno zdarma a s jednoduchým provozem.
+- Pro hosting je doporučený Vercel, pro databázi PostgreSQL na Supabase. Výběr zatím není definitivně schválený.
+- Před nasazením je třeba ověřit, zda zamýšlené použití odpovídá podmínkám bezplatných tarifů.
+- Aplikace bude pracovat s databází a umožní přihlašování uživatelů. Supabase nabízí databázi i službu pro přihlašování.
+- Při návrhu je třeba zabezpečit osobní a finanční údaje a nastavit přístupová oprávnění.
+- Pro databázi se doporučuje vybrat region v EU a zajistit vlastní zálohování.
+- Bezplatný Supabase projekt může být po týdnu nízké aktivity pozastaven; obnovuje se ručně. Limity a podmínky služeb se mohou měnit.
+
+## Odloženo
+
+- SMTP a odesílání e-mailů, například pozvánek a obnovy hesla, se zatím neřeší. Pro tyto funkce bude později potřeba vyřešit poskytovatele e-mailů.
+- Napojení na banku a zobrazení stavu bankovního účtu se zatím neřeší.
+
+## Hlavní stránka
+
+Hlavní stránka zobrazí text: „sprava bytoveho domu“.
