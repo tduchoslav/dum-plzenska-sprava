@@ -9,6 +9,7 @@
 /build/
 /dist/
 /coverage/
+/.data/
 *.tsbuildinfo
 
 # Logs

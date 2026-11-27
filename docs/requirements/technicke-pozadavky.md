@@ -18,7 +18,10 @@
 
 ## Návrh práce s databází
 
-- Vývoj proběhne bez Dockeru: lokálně spuštěná aplikace se bude připojovat k samostatnému vývojovému projektu Supabase v cloudu, oddělenému od produkce.
+- Vývoj proběhne bez Dockeru. Aplikace umožní přepínat mezi lokálními mock daty a Supabase pomocí `DATA_SOURCE`.
+- Mock používá lokální PGlite databázi bez síťového připojení. Testovací data se uchovávají na disku mezi spuštěními a neukládají se do repozitáře.
+- PGlite používá stejné SQL migrace, ale nenahrazuje ověření přihlašování a oprávnění v Supabase. Mock na Vercelu běží jen v paměti, s dočasnými daty nesdílenými mezi instancemi.
+- Po přepnutí na Supabase se lokální aplikace připojí k samostatnému vývojovému projektu v cloudu, oddělenému od produkce.
 - Struktura databáze a její změny budou ve verzovaných SQL migracích v `supabase/migrations/`; volitelná testovací data v `supabase/seed.sql`.
 - Lokální aplikace bude používat lokální proměnné prostředí s údaji vývojového projektu. Testovací data nebudou obsahovat skutečné osobní údaje.
 - Migrace se nejprve použijí a ověří ve vývojovém projektu Supabase; teprve poté se nasadí do produkce. Správa migrací musí fungovat bez lokálního Dockeru.
@@ -32,4 +35,4 @@
 
 ## Hlavní stránka
 
-Hlavní stránka načte a zobrazí název domu z databáze. Výchozí název je „sprava bytoveho domu Plzenska 3229“ a je veřejně čitelný.
+Hlavní stránka načte a zobrazí název domu ze zvoleného zdroje dat. Výchozí název je „sprava bytoveho domu Plzenska 3229“ a v databázi je veřejně čitelný.
